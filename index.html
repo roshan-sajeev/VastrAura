@@ -3117,13 +3117,13 @@ const COLLECTIONS=[
 ];
 /* Whole catalogues that are out of stock (no ordering) */
 /* Recently sold: still shown in the listing with a red SOLD OUT stamp */
-const SHOW_SOLD=new Set(["RM-033","RM-030","RM-019","RM-017","RM-022"]);
+const SHOW_SOLD=new Set(["RM-010","RM-033","RM-030","RM-019","RM-017","RM-022"]);
 /* Recently sold single designs: shown as their own SOLD OUT cards in View all */
 /* In-house stock (held by VastrAura, not supplier) */
 const IN_HOUSE=new Set(["SR-026-A", "SR-008-A", "SR-015-A", "SR-009-A", "SR-010-A", "SR-011-A", "SR-012-A", "SR-013-A", "SR-014-A", "SR-016-A", "SR-017-A", "SR-018-A", "SR-019-A", "RM-029-A", "RM-031-A", "RM-032-A", "RM-003-A", "RM-004-A", "RM-005-A", "RM-006-A", "RM-010-A", "RM-011-A", "RM-012-A", "RM-013-A", "RM-014-A", "RM-015-A", "RM-016-A", "RM-018-A", "RM-020-A", "RM-021-A", "RM-023-A", "RM-024-A", "RM-025-A", "RM-026-A", "RM-027-A", "RM-028-A"]);
 const ihOf=c=>{const s=c.colours.filter(x=>!x.soldOut&&IN_HOUSE.has(c.code+"-"+x.sub));return !s.length?"":(s.length===c.colours.filter(x=>!x.soldOut).length?"Inhouse Stock":"Inhouse Stock · "+s.map(x=>x.sub).join(", "));};
 const IH_TAG=t=>t?`<span class="ihs">${t}</span>`:"";
-const SHOW_SOLD_SHADES=["RM-009-D","BQ-001-AX"];
+const SHOW_SOLD_SHADES=["RM-004-B","RM-004-C","RM-009-D","BQ-001-AX"];
 const OUT_OF_STOCK=new Set([]);
 /* Published customer reviews: {name, place, date:"2026-10-25", stars:1-5, items:[["Excellent"]], note:""} */
 const REVIEWS=[];
@@ -3150,7 +3150,7 @@ CATALOGUES.forEach(c=>{const runs=(ADDED[c.code]||[]).flatMap(([d,n])=>Array(n).
   c.colours.forEach((x,i)=>{x.added=runs[i]||"2026-10-10";x.isNew=x.added>=NEW_FROM; if(x.added<NEW_FROM&&!RESTORED.has(c.code)) x.soldOut=true;});});
 CATALOGUES.forEach(c=>{ if(SHOW_SOLD.has(c.code)||OUT_OF_STOCK.has(c.code)||(SALE_ON&&SALE_OOS.has(c.code))) c.colours.forEach(x=>x.soldOut=true); });
 /* Individual shades that are out of stock (code-shade) */
-const SOLD_SHADES=new Set(["RM-009-D","BQ-001-AX","BQ-001-A","BQ-001-B","BQ-001-C","BQ-001-D","BQ-001-E","BQ-001-F","BQ-001-G","BQ-001-H","BQ-001-I","BQ-001-J","BQ-001-K","BQ-001-L","BQ-001-M","BQ-001-N","BQ-001-O","BQ-001-P","BQ-001-Q","BQ-001-R","BQ-001-S","BQ-001-T","BQ-001-U","BQ-001-V","BQ-001-W","BQ-001-X","BQ-001-Y","BQ-001-Z","BQ-001-AA","BQ-001-AB","BQ-001-AC","BQ-001-AD","BQ-001-AE","BQ-001-AF","BQ-001-AG","BQ-001-AH","BQ-001-AI","BQ-001-AJ","BQ-001-AK","BQ-001-AL","BQ-001-AM","BQ-001-AN","BQ-001-AO","BQ-001-AP","BQ-001-AQ","BQ-001-AR","BQ-001-AS"]);
+const SOLD_SHADES=new Set(["RM-004-B","RM-004-C","RM-010-A","RM-009-D","BQ-001-AX","BQ-001-A","BQ-001-B","BQ-001-C","BQ-001-D","BQ-001-E","BQ-001-F","BQ-001-G","BQ-001-H","BQ-001-I","BQ-001-J","BQ-001-K","BQ-001-L","BQ-001-M","BQ-001-N","BQ-001-O","BQ-001-P","BQ-001-Q","BQ-001-R","BQ-001-S","BQ-001-T","BQ-001-U","BQ-001-V","BQ-001-W","BQ-001-X","BQ-001-Y","BQ-001-Z","BQ-001-AA","BQ-001-AB","BQ-001-AC","BQ-001-AD","BQ-001-AE","BQ-001-AF","BQ-001-AG","BQ-001-AH","BQ-001-AI","BQ-001-AJ","BQ-001-AK","BQ-001-AL","BQ-001-AM","BQ-001-AN","BQ-001-AO","BQ-001-AP","BQ-001-AQ","BQ-001-AR","BQ-001-AS"]);
 CATALOGUES.forEach(c=>{ c.colours.forEach(x=>{ if(SOLD_SHADES.has(c.code+"-"+x.sub)) x.soldOut=true; });
   if(c.colours.some(x=>x.soldOut)&&!c.colours.every(x=>x.soldOut)){ c.colours=[...c.colours.filter(x=>!x.soldOut),...c.colours.filter(x=>x.soldOut)]; c.cover=c.colours[0].img; } });
 const isOut=c=>c.colours.every(x=>x.soldOut);
